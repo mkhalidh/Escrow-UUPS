@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| **Student name** | `YOUR NAME HERE` |
-| **Student ID** | `YOUR STUDENT ID HERE` |
+| **Student name** | Muhammad Khalid Hussain |
+| **Student ID** | 00015649 |
 | **Course** | Solidity & Blockchain Development — Practical Assignment |
 | **Tooling** | Solidity 0.8.24 · Foundry · OpenZeppelin Contracts Upgradeable v5.4.0 |
 
