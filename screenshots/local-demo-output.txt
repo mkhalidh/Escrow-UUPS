@@ -1,0 +1,57 @@
+owner=0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 buyer=0x70997970C51812dc3A010C7d01b50e0d17dc79C8 seller=0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC arbitrator=0x90F79bf6EB2c4f870365E785982E1f101E93b906 treasury=0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65
+
+==================== 1. Deploy EscrowV1 + ERC1967Proxy ====================
+proxy: address 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+implementation: address 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  EscrowV1 implementation: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  Escrow proxy (use this) : 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  Owner                   : 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266
+  Version                 : 1.0.0
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+  PROXY=0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+==================== 2. Happy path: create -> deposit -> accept -> release ====================
+  seller balance before: 10000.000000000000000000 ETH
+  tx: 0x5fc82962a41ea0e54ddc6adc5efc376131be5ed3492b129a76f007920235c2d7
+  tx: 0xa8042b251308100d458fd5a6769234ab112aea01ccd7198cd547d7679bbe4bbc
+  tx: 0xb37f67f0b0bac03bb5972c4215d8a23e16d7dde12c5a9a0b1fec69abec97e0b1
+  tx: 0xd1339188a218fb472e387e9cdb16bbd1a97581d2c497ce13e8773bcc87b396ed
+  escrow #1 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 1000000000000000000 [1e18], 5)
+  seller balance after : 10000.999978723502083046 ETH
+
+==================== 3. Dispute path: create -> deposit -> accept -> dispute -> arbitrator refunds buyer ====================
+  tx: 0x7f857b3208c81fee7e679ad5653cfcec30a9d3366b353bd73287f7bda5c3b9de
+  tx: 0xdfd045c7587bbd2c0bd78f869b36b148834953befa7ca3fea44176119a64c282
+  tx: 0xa1dd7324813076e5b8608aa59adf0dd6ebef88fdd3b2c666d9877168e5a6b59f
+  tx: 0xf9854acbb433ffbe94ef53391f808c7c9bf380f005b6331173be4d6bf9c104f5
+  tx: 0xc80fe95bb8696e111246197954cacf73be6d8a0fa4194e43e7cc2fb904ec7648
+  escrow #2 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 2000000000000000000 [2e18], 6)
+
+==================== 4. Escrow left OPEN before upgrade (funded + accepted, 3 ETH locked) ====================
+  tx: 0x181cf5c11d41305186388cb3bb23af5bb9f87ec2adab8fb3c81ca97c0168e7e2
+  tx: 0x001567a5bd239a93ddc73db73a945639a00a0c5841c89cd69d762d0c977d0456
+  tx: 0x65522808f7299bb95ddd95a18a81e0b8dea817483f42a34f59afde944ac8d0f0
+  escrow #3 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 3000000000000000000 [3e18], 3)
+  proxy balance: 3.000000000000000000 ETH
+
+==================== 5. Upgrade V1 -> V2 (1% platform fee) ====================
+newImplementation: address 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+  Version before : 1.0.0
+  Impl before    : 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  Version after  : 2.0.0
+  Impl after     : 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0
+  Fee bps        : 100
+  Escrows kept   : 3
+ONCHAIN EXECUTION COMPLETE & SUCCESSFUL.
+
+==================== 6. Same proxy address, old data still there, finish escrow #3 with V2 logic ====================
+  escrow #1 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 1000000000000000000 [1e18], 5)
+  escrow #3 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 3000000000000000000 [3e18], 3)
+  treasury before: 10000.000000000000000000 ETH
+  tx: 0xd995b276f4710c4bdf353fb3831035b5c368e9eeb8c40ba7187bfa221b3a9ee1
+  escrow #3 -> (0x70997970C51812dc3A010C7d01b50e0d17dc79C8, 0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC, 0x90F79bf6EB2c4f870365E785982E1f101E93b906, 3000000000000000000 [3e18], 5)
+  treasury after : 10000.030000000000000000 ETH  (1% of 3 ETH = 0.03)
+  totalFeesCollected: 30000000000000000 [3e16]
+  version(): "2.0.0"
+
+State enum: 0=None 1=Created 2=Funded 3=Accepted 4=Disputed 5=Released 6=Refunded
